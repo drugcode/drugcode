@@ -64,7 +64,7 @@ curl https://drugcode.uk/api/drug/XC10AAA067A001020101187
 
 本站不提供药品销售、药品推荐、医疗咨询及用药指导，不代表任何政府机构。数据以国家医疗保障局最新发布内容为准。
 
-本仓库只用于产品介绍和问题反馈，不含源码。发现问题请提 [Issue](https://github.com/drugcode/drugcode/issues)。
+本仓库只用于产品介绍和问题反馈，不含源码。发现问题请提 [Issue](https://github.com/drugcode/drugcode/issues)，或发邮件到 [drugcode@outlook.com](mailto:drugcode@outlook.com)。
 
 ---
 
@@ -80,4 +80,4 @@ The data is in Chinese only, so search with Chinese drug names (e.g. 阿托伐�
 
 **Limits per IP:** 30 requests a minute, 300 requests and 2,000 results a day. No bulk export. IP address, country, client type and request counts are kept for 30 days; search terms are counted separately and not linked to IP addresses.
 
-Source: National Healthcare Security Administration of China (code.nhsa.gov.cn). The official publication prevails. This is a personally maintained, non-commercial tool. It does not sell or recommend medicines, gives no medical advice, and does not represent any government body. This repository is for product information and feedback only and contains no source code.
+Source: National Healthcare Security Administration of China (code.nhsa.gov.cn). The official publication prevails. This is a personally maintained, non-commercial tool. It does not sell or recommend medicines, gives no medical advice, and does not represent any government body. This repository is for product information and feedback only and contains no source code. Contact: [drugcode@outlook.com](mailto:drugcode@outlook.com)
