@@ -17,7 +17,7 @@
 
 ## 接入 AI 助手（MCP）
 
-地址：`https://drugcode.uk/mcp`（Streamable HTTP，无需密钥）
+地址：`https://drugcode.uk/mcp`（Streamable HTTP，不带钥匙也能用，[钥匙的作用](#使用限制)）
 
 Claude Code：
 
@@ -55,8 +55,23 @@ curl https://drugcode.uk/api/drug/XC10AAA067A001020101187
 
 - 每次最多 20 条，最多翻到第 100 条
 - 每个 IP 每分钟 30 次、每天 300 次、每天最多 2000 条结果，持续超限会暂停访问 1 小时
+- 网页每天查询超过 50 次，需要做一次人机验证
+- 接口和 MCP 不带钥匙时，所有人合计每天最多 20000 条结果；同一程序调 HTTP 接口，所有 IP 合计每天 300 次
+- 仅限非商业用途，需要大量核对请[邮件联系](mailto:drugcode@outlook.com)
 - 不提供全量导出
 - 为统计用量和防止滥用，会记录访问 IP、国家/地区、客户端类型和次数，保留 30 天；搜索词单独统计，不与 IP 关联
+
+### 接口钥匙（可选）
+
+到 **[drugcode.uk/key](https://drugcode.uk/key)** 免费领取，不用注册，过一次人机验证就行。带钥匙不受上面"所有人合计"和"同一程序合计"两条限制；每个 IP 的限制照旧，每把钥匙每天 300 次、最多 2000 条结果。钥匙 90 天后失效，每个 IP 每天最多领 2 把。
+
+```bash
+# HTTP 接口
+curl -H "Authorization: Bearer 你的钥匙" -G https://drugcode.uk/api/search --data-urlencode "q=立普妥"
+
+# MCP
+claude mcp add --transport http drugcode https://drugcode.uk/mcp --header "Authorization: Bearer 你的钥匙"
+```
 
 ## 服务声明
 
@@ -78,6 +93,6 @@ Look up China's national medical insurance drug codes by product, manufacturer, 
 
 The data is in Chinese only, so search with Chinese drug names (e.g. 阿托伐他汀 for atorvastatin), or connect the MCP server to an AI assistant and ask in English.
 
-**Limits per IP:** 30 requests a minute, 300 requests and 2,000 results a day. No bulk export. IP address, country, client type and request counts are kept for 30 days; search terms are counted separately and not linked to IP addresses.
+**Limits per IP:** 30 requests a minute, 300 requests and 2,000 results a day. Without a key, API and MCP callers share 20,000 results a day, and the same client program is limited to 300 HTTP API requests a day across all IPs; a [free key](https://drugcode.uk/key) avoids both (send it as `Authorization: Bearer <key>`). The web page asks for a human check after 50 queries a day. No bulk export. Non-commercial use only. IP address, country, client type and request counts are kept for 30 days; search terms are counted separately and not linked to IP addresses.
 
 Source: National Healthcare Security Administration of China (code.nhsa.gov.cn). The official publication prevails. This is a personally maintained, non-commercial tool. It does not sell or recommend medicines, gives no medical advice, and does not represent any government body. This repository is for product information and feedback only and contains no source code. Contact: [drugcode@outlook.com](mailto:drugcode@outlook.com)
